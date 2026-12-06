@@ -1,0 +1,1129 @@
+{
+ "generated": "2026-12-06 02:11",
+ "sources": [
+  {
+   "name": "Kisan Call Centre (KCC) transcripts",
+   "publisher": "Ministry of Agriculture & Farmers Welfare, GoI - data.gov.in (OGD licence)",
+   "use": "intent labels, NER corpus, retrieval knowledge base",
+   "size": "1,109,500 farmer calls"
+  },
+  {
+   "name": "HingLID",
+   "publisher": "Hindi-English code-mixed LID corpus (official train/test split)",
+   "use": "token-level language identification",
+   "size": "1,161,779 tokens"
+  },
+  {
+   "name": "Dakshina v1.0 (Hindi)",
+   "publisher": "Google Research",
+   "use": "neural transliteration",
+   "size": "76,332 training pairs"
+  },
+  {
+   "name": "MASSIVE (hi-IN, en-US)",
+   "publisher": "Amazon Science (CC BY 4.0)",
+   "use": "greeting / weather / news / out-of-scope intents"
+  },
+  {
+   "name": "PlantVillage",
+   "publisher": "Hughes & Salathe (2015) - official colour split",
+   "use": "leaf-disease classifier",
+   "size": "60,237 images (with rice)"
+  },
+  {
+   "name": "Indian rice leaf diseases",
+   "publisher": "Project-AgML",
+   "use": "rice blast, brown spot, BLB, tungro"
+  },
+  {
+   "name": "Wikidata",
+   "publisher": "Wikimedia (CC0)",
+   "use": "crop names in 10 Indian languages"
+  },
+  {
+   "name": "Scheme guidelines & myScheme",
+   "publisher": "Official scheme portals, myScheme (GoI)",
+   "use": "scheme cards and 865 state/central schemes"
+  },
+  {
+   "name": "MSP decisions",
+   "publisher": "Cabinet (CCEA) via DD News / All India Radio",
+   "use": "Kharif 2026-27 and Rabi 2027-28 MSP"
+  },
+  {
+   "name": "Open-Meteo, Agmarknet, Google News RSS",
+   "publisher": "live APIs",
+   "use": "weather + agromet advisories, mandi prices, farm news"
+  }
+ ],
+ "corpus": {
+  "raw_records": 1109500,
+  "labelled_records": 957404,
+  "unique_labelled_queries": 287182,
+  "states_covered": 37,
+  "districts_covered": 692,
+  "crops_covered": 629,
+  "year_range": [
+   2009,
+   2025
+  ],
+  "ner_sentences": 178958,
+  "ner_entity_counts": {
+   "DISEASE": 6713,
+   "CROP": 96105,
+   "SYMPTOM": 4053,
+   "PEST": 10691,
+   "LOCATION": 21788,
+   "FERTILIZER": 4303,
+   "SCHEME": 9435,
+   "SEASON": 1039,
+   "DOSAGE": 419,
+   "VARIETY": 328,
+   "CHEMICAL": 1136
+  },
+  "kb_passages": 160000,
+  "kb_scripts": {
+   "Deva": 81130,
+   "Latn": 78870
+  },
+  "kb_years": {
+   "2012": 759,
+   "2013": 517,
+   "2014": 1587,
+   "2015": 2248,
+   "2016": 1845,
+   "2017": 4200,
+   "2018": 9521,
+   "2019": 33091,
+   "2020": 14779,
+   "2021": 21761,
+   "2022": 34952,
+   "2023": 32523,
+   "2024": 1812,
+   "2025": 405
+  }
+ },
+ "kb": {
+  "PlantVillage": 604,
+  "Scheme card": 19,
+  "myScheme": 865,
+  "MSP": 2,
+  "KCC": 160000,
+  "total": 161490
+ },
+ "ontology": {
+  "built": "2026-12-06 01:12",
+  "concepts": 1011,
+  "aliases": 3159,
+  "by_type": {
+   "CROP": 74,
+   "PEST": 40,
+   "DISEASE": 55,
+   "SYMPTOM": 15,
+   "FERTILIZER": 26,
+   "CHEMICAL": 91,
+   "SEASON": 3,
+   "LOCATION": 707
+  },
+  "languages_with_labels": [
+   "bn",
+   "gu",
+   "hi",
+   "kn",
+   "ml",
+   "mr",
+   "or",
+   "pa",
+   "ta",
+   "te"
+  ],
+  "minutes": 0.5259098450342814
+ },
+ "schemes": {
+  "cards": 18,
+  "as_of": "2026-12-05",
+  "myscheme": 865
+ },
+ "models": {
+  "lid": {
+   "data": "HingLID (train/test official split)",
+   "test_tokens": 193547,
+   "rows": [
+    {
+     "model": "Char n-gram Logistic Regression",
+     "accuracy": 0.9699,
+     "macro_f1": 0.9634
+    },
+    {
+     "model": "CRF (char n-grams + context)  - deployed",
+     "accuracy": 0.9818,
+     "macro_f1": 0.978
+    },
+    {
+     "model": "MuRIL fine-tuned (1 epoch)",
+     "accuracy": 0.9756,
+     "macro_f1": 0.9705,
+     "latency_ms": 42.6225
+    }
+   ]
+  },
+  "translit": {
+   "data": "Dakshina v1.0 Hindi (lexicon train + aligned romanised sentences)",
+   "params": 5586028,
+   "rows": [
+    {
+     "model": "Rule-based romaniser",
+     "direction": "Devanagari -> Roman",
+     "top1": 0.6295,
+     "cer": 0.1284
+    },
+    {
+     "model": "Char-level Transformer",
+     "direction": "Devanagari -> Roman",
+     "top1": 0.801,
+     "cer": 0.0525
+    },
+    {
+     "model": "Char-level Transformer",
+     "direction": "Roman -> Devanagari",
+     "top1": 0.4215,
+     "top4": 0.6955,
+     "cer": 0.1868
+    }
+   ]
+  },
+  "intent": {
+   "labels": [
+    "animal_husbandry",
+    "cultural_practice",
+    "govt_scheme",
+    "greeting",
+    "market_price",
+    "mechanization",
+    "news",
+    "nutrient_fertilizer",
+    "out_of_scope",
+    "pest_disease",
+    "soil_testing",
+    "varieties_seeds",
+    "weather",
+    "weed_management"
+   ],
+   "train_size": 168540,
+   "test_size": 13110,
+   "rows": [
+    {
+     "model": "TF-IDF + Complement NB",
+     "family": "classical ML",
+     "accuracy": 0.7927,
+     "macro_f1": 0.6928,
+     "weighted_f1": 0.7814
+    },
+    {
+     "model": "TF-IDF + Logistic Regression",
+     "family": "classical ML",
+     "accuracy": 0.8121,
+     "macro_f1": 0.7675,
+     "weighted_f1": 0.8094
+    },
+    {
+     "model": "TF-IDF + Linear SVM",
+     "family": "classical ML",
+     "accuracy": 0.8177,
+     "macro_f1": 0.7673,
+     "weighted_f1": 0.8139
+    },
+    {
+     "model": "LR + confident learning (cleaned labels)",
+     "family": "classical ML + data cleaning",
+     "accuracy": 0.8184,
+     "macro_f1": 0.7417,
+     "weighted_f1": 0.8168
+    },
+    {
+     "model": "MuRIL joint intent+NER (fine-tuned)",
+     "family": "transformer (DL)",
+     "accuracy": 0.8069,
+     "macro_f1": 0.7028,
+     "weighted_f1": 0.7982
+    },
+    {
+     "model": "MuRIL + TF-IDF ensemble (w=0.2, tuned on dev) - deployed",
+     "family": "ensemble",
+     "accuracy": 0.8198,
+     "macro_f1": 0.7399,
+     "weighted_f1": 0.8176
+    }
+   ],
+   "ensemble": {
+    "best_w_muril_on_dev": 0.2,
+    "dev_grid": [
+     {
+      "w_muril": 0.0,
+      "accuracy": 0.8199,
+      "macro_f1": 0.7855,
+      "weighted_f1": 0.8182
+     },
+     {
+      "w_muril": 0.1,
+      "accuracy": 0.8228,
+      "macro_f1": 0.7863,
+      "weighted_f1": 0.8205
+     },
+     {
+      "w_muril": 0.2,
+      "accuracy": 0.8237,
+      "macro_f1": 0.7864,
+      "weighted_f1": 0.8211
+     },
+     {
+      "w_muril": 0.3,
+      "accuracy": 0.8219,
+      "macro_f1": 0.7807,
+      "weighted_f1": 0.8183
+     },
+     {
+      "w_muril": 0.4,
+      "accuracy": 0.8229,
+      "macro_f1": 0.7594,
+      "weighted_f1": 0.8186
+     },
+     {
+      "w_muril": 0.5,
+      "accuracy": 0.8213,
+      "macro_f1": 0.7278,
+      "weighted_f1": 0.8163
+     },
+     {
+      "w_muril": 0.6,
+      "accuracy": 0.8201,
+      "macro_f1": 0.7229,
+      "weighted_f1": 0.8141
+     },
+     {
+      "w_muril": 0.7,
+      "accuracy": 0.8168,
+      "macro_f1": 0.7131,
+      "weighted_f1": 0.8097
+     },
+     {
+      "w_muril": 0.8,
+      "accuracy": 0.814,
+      "macro_f1": 0.7091,
+      "weighted_f1": 0.8066
+     },
+     {
+      "w_muril": 0.9,
+      "accuracy": 0.8108,
+      "macro_f1": 0.7058,
+      "weighted_f1": 0.8032
+     },
+     {
+      "w_muril": 1.0,
+      "accuracy": 0.8103,
+      "macro_f1": 0.7042,
+      "weighted_f1": 0.8027
+     }
+    ],
+    "test_size": 13110,
+    "muril_ms_per_query": 6.6
+   },
+   "label_noise": {
+    "flagged_rate": 0.1036311854752581,
+    "test_noise_estimate": 0.06498855835240275
+   }
+  },
+  "ner": {
+   "rows": [
+    {
+     "model": "CRF (lexical + gazetteer features)",
+     "silver_f1": 0.9914,
+     "silver_macro_f1": 0.9704,
+     "fuzzy_subset_f1": 0.9149
+    },
+    {
+     "model": "MuRIL joint (token classification)",
+     "silver_f1": 0.8382,
+     "silver_macro_f1": 0.4154,
+     "fuzzy_subset_f1": null,
+     "precision": 0.807,
+     "recall": 0.8719
+    }
+   ],
+   "gold": null
+  },
+  "disease": {
+   "arch": "convnext_tiny.fb_in22k_ft_in1k",
+   "num_classes": 42,
+   "train_images": 46207,
+   "val_images": 2431,
+   "test_images": 11599,
+   "test_accuracy": 0.9974135701353565,
+   "test_macro_f1": 0.9967179731531753,
+   "test_weighted_f1": 0.9974139801574914,
+   "epochs": 6,
+   "train_minutes": 39.32916123867035
+  },
+  "retrieval": {
+   "n_queries": 2000,
+   "n_docs": 161490,
+   "depth": 100,
+   "rerank_top": 30,
+   "protocol": "answer-only KCC passages at evaluation time (no question-text leakage)",
+   "methods": {
+    "TF-IDF cosine": {
+     "strict": {
+      "success@1": 0.1195,
+      "success@5": 0.203,
+      "success@10": 0.237,
+      "success@50": 0.324,
+      "success@100": 0.3535,
+      "mrr@10": 0.1544,
+      "ndcg@10": 0.1741
+     },
+     "lenient": {
+      "success@1": 0.195,
+      "success@5": 0.307,
+      "success@10": 0.347,
+      "success@50": 0.438,
+      "success@100": 0.473,
+      "mrr@10": 0.2425,
+      "ndcg@10": 0.2088
+     }
+    },
+    "BM25": {
+     "strict": {
+      "success@1": 0.1465,
+      "success@5": 0.2265,
+      "success@10": 0.2575,
+      "success@50": 0.338,
+      "success@100": 0.368,
+      "mrr@10": 0.1794,
+      "ndcg@10": 0.198
+     },
+     "lenient": {
+      "success@1": 0.2225,
+      "success@5": 0.34,
+      "success@10": 0.379,
+      "success@50": 0.452,
+      "success@100": 0.485,
+      "mrr@10": 0.2725,
+      "ndcg@10": 0.237
+     }
+    },
+    "Dense (mE5-small)": {
+     "strict": {
+      "success@1": 0.1045,
+      "success@5": 0.186,
+      "success@10": 0.2245,
+      "success@50": 0.3,
+      "success@100": 0.327,
+      "mrr@10": 0.1397,
+      "ndcg@10": 0.1598
+     },
+     "lenient": {
+      "success@1": 0.163,
+      "success@5": 0.2805,
+      "success@10": 0.331,
+      "success@50": 0.4145,
+      "success@100": 0.4445,
+      "mrr@10": 0.2153,
+      "ndcg@10": 0.1873
+     }
+    },
+    "Hybrid (RRF)": {
+     "strict": {
+      "success@1": 0.141,
+      "success@5": 0.2225,
+      "success@10": 0.2715,
+      "success@50": 0.3455,
+      "success@100": 0.3745,
+      "mrr@10": 0.1777,
+      "ndcg@10": 0.1998
+     },
+     "lenient": {
+      "success@1": 0.232,
+      "success@5": 0.3355,
+      "success@10": 0.382,
+      "success@50": 0.4585,
+      "success@100": 0.4955,
+      "mrr@10": 0.2768,
+      "ndcg@10": 0.2363
+     }
+    },
+    "Hybrid + cross-encoder": {
+     "strict": {
+      "success@1": 0.104,
+      "success@5": 0.1965,
+      "success@10": 0.251,
+      "success@50": 0.3455,
+      "success@100": 0.3745,
+      "mrr@10": 0.1451,
+      "ndcg@10": 0.17
+     },
+     "lenient": {
+      "success@1": 0.169,
+      "success@5": 0.3055,
+      "success@10": 0.37,
+      "success@50": 0.4585,
+      "success@100": 0.4955,
+      "mrr@10": 0.2272,
+      "ndcg@10": 0.2029
+     }
+    },
+    "Full system (+ entity/intent boosts)": {
+     "strict": {
+      "success@1": 0.086,
+      "success@5": 0.1895,
+      "success@10": 0.256,
+      "success@50": 0.3455,
+      "success@100": 0.3745,
+      "mrr@10": 0.133,
+      "ndcg@10": 0.1619
+     },
+     "lenient": {
+      "success@1": 0.1475,
+      "success@5": 0.3,
+      "success@10": 0.369,
+      "success@50": 0.4585,
+      "success@100": 0.4955,
+      "mrr@10": 0.2127,
+      "ndcg@10": 0.1928
+     }
+    },
+    "Full system (tuned fusion)": {
+     "strict": {
+      "success@1": 0.1345,
+      "success@5": 0.234,
+      "success@10": 0.271,
+      "success@50": 0.3455,
+      "success@100": 0.3745,
+      "mrr@10": 0.1759,
+      "ndcg@10": 0.1986
+     },
+     "lenient": {
+      "success@1": 0.224,
+      "success@5": 0.3385,
+      "success@10": 0.386,
+      "success@50": 0.4585,
+      "success@100": 0.4955,
+      "mrr@10": 0.2734,
+      "ndcg@10": 0.2356
+     }
+    }
+   },
+   "per_intent_success@10": {
+    "weed_management": {
+     "BM25": 0.2125,
+     "Dense (mE5-small)": 0.15,
+     "Full system (+ entity/intent boosts)": 0.225,
+     "n": 80
+    },
+    "govt_scheme": {
+     "BM25": 0.2531,
+     "Dense (mE5-small)": 0.1955,
+     "Full system (+ entity/intent boosts)": 0.2331,
+     "n": 399
+    },
+    "pest_disease": {
+     "BM25": 0.2571,
+     "Dense (mE5-small)": 0.22,
+     "Full system (+ entity/intent boosts)": 0.2472,
+     "n": 809
+    },
+    "cultural_practice": {
+     "BM25": 0.2797,
+     "Dense (mE5-small)": 0.2754,
+     "Full system (+ entity/intent boosts)": 0.3178,
+     "n": 236
+    },
+    "nutrient_fertilizer": {
+     "BM25": 0.2132,
+     "Dense (mE5-small)": 0.2006,
+     "Full system (+ entity/intent boosts)": 0.2038,
+     "n": 319
+    },
+    "varieties_seeds": {
+     "BM25": 0.3503,
+     "Dense (mE5-small)": 0.3312,
+     "Full system (+ entity/intent boosts)": 0.3885,
+     "n": 157
+    }
+   },
+   "batch_ms_per_query": {
+    "TF-IDF cosine": 17.72,
+    "BM25": 0.83,
+    "Dense (mE5-small)": 0.57,
+    "+ cross-encoder": 6.17
+   },
+   "online_latency_ms": {
+    "bm25_ms": {
+     "p50": 2.1,
+     "p95": 2.7
+    },
+    "dense_ms": {
+     "p50": 26.6,
+     "p95": 29.5
+    },
+    "rerank_ms": {
+     "p50": 22.2,
+     "p95": 48.5
+    },
+    "total_ms": {
+     "p50": 52.1,
+     "p95": 78.4
+    }
+   },
+   "minutes": 6.5,
+   "fusion": {
+    "weights": {
+     "a_rrf": 0.6,
+     "c_boost": 0.5,
+     "b_cross_encoder": 0.4
+    },
+    "dev_queries": 1000,
+    "dev_best": {
+     "a": 0.6,
+     "c": 0.5,
+     "success@1": 0.152,
+     "success@5": 0.243,
+     "success@10": 0.276,
+     "success@50": 0.344,
+     "success@100": 0.358,
+     "mrr@10": 0.1897,
+     "ndcg@10": 0.2104
+    },
+    "grid": [
+     {
+      "a": 0.0,
+      "c": 0.0,
+      "success@1": 0.121,
+      "success@5": 0.22,
+      "success@10": 0.265,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1609,
+      "ndcg@10": 0.1855
+     },
+     {
+      "a": 0.0,
+      "c": 0.25,
+      "success@1": 0.098,
+      "success@5": 0.211,
+      "success@10": 0.265,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1463,
+      "ndcg@10": 0.1745
+     },
+     {
+      "a": 0.0,
+      "c": 0.5,
+      "success@1": 0.091,
+      "success@5": 0.215,
+      "success@10": 0.263,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1406,
+      "ndcg@10": 0.1697
+     },
+     {
+      "a": 0.0,
+      "c": 1.0,
+      "success@1": 0.087,
+      "success@5": 0.218,
+      "success@10": 0.26,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1383,
+      "ndcg@10": 0.1674
+     },
+     {
+      "a": 0.1,
+      "c": 0.0,
+      "success@1": 0.144,
+      "success@5": 0.233,
+      "success@10": 0.269,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1796,
+      "ndcg@10": 0.2008
+     },
+     {
+      "a": 0.1,
+      "c": 0.25,
+      "success@1": 0.137,
+      "success@5": 0.236,
+      "success@10": 0.27,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1775,
+      "ndcg@10": 0.1995
+     },
+     {
+      "a": 0.1,
+      "c": 0.5,
+      "success@1": 0.135,
+      "success@5": 0.233,
+      "success@10": 0.27,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1758,
+      "ndcg@10": 0.1982
+     },
+     {
+      "a": 0.1,
+      "c": 1.0,
+      "success@1": 0.127,
+      "success@5": 0.233,
+      "success@10": 0.27,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1711,
+      "ndcg@10": 0.1948
+     },
+     {
+      "a": 0.2,
+      "c": 0.0,
+      "success@1": 0.145,
+      "success@5": 0.234,
+      "success@10": 0.266,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.181,
+      "ndcg@10": 0.2013
+     },
+     {
+      "a": 0.2,
+      "c": 0.25,
+      "success@1": 0.143,
+      "success@5": 0.237,
+      "success@10": 0.27,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1808,
+      "ndcg@10": 0.202
+     },
+     {
+      "a": 0.2,
+      "c": 0.5,
+      "success@1": 0.142,
+      "success@5": 0.235,
+      "success@10": 0.27,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1806,
+      "ndcg@10": 0.2019
+     },
+     {
+      "a": 0.2,
+      "c": 1.0,
+      "success@1": 0.137,
+      "success@5": 0.235,
+      "success@10": 0.272,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1786,
+      "ndcg@10": 0.2009
+     },
+     {
+      "a": 0.3,
+      "c": 0.0,
+      "success@1": 0.146,
+      "success@5": 0.234,
+      "success@10": 0.268,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1823,
+      "ndcg@10": 0.2027
+     },
+     {
+      "a": 0.3,
+      "c": 0.25,
+      "success@1": 0.148,
+      "success@5": 0.237,
+      "success@10": 0.269,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1843,
+      "ndcg@10": 0.2045
+     },
+     {
+      "a": 0.3,
+      "c": 0.5,
+      "success@1": 0.144,
+      "success@5": 0.238,
+      "success@10": 0.272,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1824,
+      "ndcg@10": 0.2037
+     },
+     {
+      "a": 0.3,
+      "c": 1.0,
+      "success@1": 0.139,
+      "success@5": 0.241,
+      "success@10": 0.271,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1804,
+      "ndcg@10": 0.2021
+     },
+     {
+      "a": 0.4,
+      "c": 0.0,
+      "success@1": 0.149,
+      "success@5": 0.234,
+      "success@10": 0.267,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1844,
+      "ndcg@10": 0.2041
+     },
+     {
+      "a": 0.4,
+      "c": 0.25,
+      "success@1": 0.152,
+      "success@5": 0.24,
+      "success@10": 0.27,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1866,
+      "ndcg@10": 0.2065
+     },
+     {
+      "a": 0.4,
+      "c": 0.5,
+      "success@1": 0.148,
+      "success@5": 0.242,
+      "success@10": 0.269,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1848,
+      "ndcg@10": 0.2049
+     },
+     {
+      "a": 0.4,
+      "c": 1.0,
+      "success@1": 0.146,
+      "success@5": 0.24,
+      "success@10": 0.271,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1842,
+      "ndcg@10": 0.205
+     },
+     {
+      "a": 0.5,
+      "c": 0.0,
+      "success@1": 0.147,
+      "success@5": 0.238,
+      "success@10": 0.271,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1855,
+      "ndcg@10": 0.206
+     },
+     {
+      "a": 0.5,
+      "c": 0.25,
+      "success@1": 0.15,
+      "success@5": 0.243,
+      "success@10": 0.275,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1877,
+      "ndcg@10": 0.2085
+     },
+     {
+      "a": 0.5,
+      "c": 0.5,
+      "success@1": 0.149,
+      "success@5": 0.242,
+      "success@10": 0.275,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1872,
+      "ndcg@10": 0.2081
+     },
+     {
+      "a": 0.5,
+      "c": 1.0,
+      "success@1": 0.144,
+      "success@5": 0.242,
+      "success@10": 0.274,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1849,
+      "ndcg@10": 0.2063
+     },
+     {
+      "a": 0.6,
+      "c": 0.0,
+      "success@1": 0.148,
+      "success@5": 0.241,
+      "success@10": 0.273,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.187,
+      "ndcg@10": 0.2076
+     },
+     {
+      "a": 0.6,
+      "c": 0.25,
+      "success@1": 0.148,
+      "success@5": 0.246,
+      "success@10": 0.276,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1878,
+      "ndcg@10": 0.209
+     },
+     {
+      "a": 0.6,
+      "c": 0.5,
+      "success@1": 0.152,
+      "success@5": 0.243,
+      "success@10": 0.276,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1897,
+      "ndcg@10": 0.2104
+     },
+     {
+      "a": 0.6,
+      "c": 1.0,
+      "success@1": 0.15,
+      "success@5": 0.243,
+      "success@10": 0.277,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1887,
+      "ndcg@10": 0.2098
+     },
+     {
+      "a": 0.7,
+      "c": 0.0,
+      "success@1": 0.146,
+      "success@5": 0.246,
+      "success@10": 0.273,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1864,
+      "ndcg@10": 0.2073
+     },
+     {
+      "a": 0.7,
+      "c": 0.25,
+      "success@1": 0.145,
+      "success@5": 0.248,
+      "success@10": 0.275,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1864,
+      "ndcg@10": 0.2078
+     },
+     {
+      "a": 0.7,
+      "c": 0.5,
+      "success@1": 0.148,
+      "success@5": 0.244,
+      "success@10": 0.276,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1874,
+      "ndcg@10": 0.2087
+     },
+     {
+      "a": 0.7,
+      "c": 1.0,
+      "success@1": 0.146,
+      "success@5": 0.245,
+      "success@10": 0.277,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1866,
+      "ndcg@10": 0.2083
+     },
+     {
+      "a": 0.8,
+      "c": 0.0,
+      "success@1": 0.148,
+      "success@5": 0.24,
+      "success@10": 0.272,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1877,
+      "ndcg@10": 0.208
+     },
+     {
+      "a": 0.8,
+      "c": 0.25,
+      "success@1": 0.146,
+      "success@5": 0.245,
+      "success@10": 0.275,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1866,
+      "ndcg@10": 0.2079
+     },
+     {
+      "a": 0.8,
+      "c": 0.5,
+      "success@1": 0.148,
+      "success@5": 0.244,
+      "success@10": 0.275,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1878,
+      "ndcg@10": 0.2088
+     },
+     {
+      "a": 0.8,
+      "c": 1.0,
+      "success@1": 0.143,
+      "success@5": 0.244,
+      "success@10": 0.277,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1861,
+      "ndcg@10": 0.208
+     },
+     {
+      "a": 0.9,
+      "c": 0.0,
+      "success@1": 0.149,
+      "success@5": 0.239,
+      "success@10": 0.272,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1884,
+      "ndcg@10": 0.2085
+     },
+     {
+      "a": 0.9,
+      "c": 0.25,
+      "success@1": 0.147,
+      "success@5": 0.24,
+      "success@10": 0.273,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1877,
+      "ndcg@10": 0.2083
+     },
+     {
+      "a": 0.9,
+      "c": 0.5,
+      "success@1": 0.145,
+      "success@5": 0.243,
+      "success@10": 0.274,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1862,
+      "ndcg@10": 0.2074
+     },
+     {
+      "a": 0.9,
+      "c": 1.0,
+      "success@1": 0.143,
+      "success@5": 0.243,
+      "success@10": 0.276,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1853,
+      "ndcg@10": 0.2071
+     },
+     {
+      "a": 1.0,
+      "c": 0.0,
+      "success@1": 0.149,
+      "success@5": 0.233,
+      "success@10": 0.272,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1868,
+      "ndcg@10": 0.2071
+     },
+     {
+      "a": 1.0,
+      "c": 0.25,
+      "success@1": 0.145,
+      "success@5": 0.238,
+      "success@10": 0.275,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1867,
+      "ndcg@10": 0.2079
+     },
+     {
+      "a": 1.0,
+      "c": 0.5,
+      "success@1": 0.144,
+      "success@5": 0.236,
+      "success@10": 0.275,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1855,
+      "ndcg@10": 0.207
+     },
+     {
+      "a": 1.0,
+      "c": 1.0,
+      "success@1": 0.143,
+      "success@5": 0.243,
+      "success@10": 0.275,
+      "success@50": 0.344,
+      "success@100": 0.358,
+      "mrr@10": 0.1852,
+      "ndcg@10": 0.2068
+     }
+    ],
+    "intent_model": "none"
+   }
+  },
+  "generation": null
+ },
+ "highlights": [
+  {
+   "value": 1109500,
+   "label": "real farmer calls analysed",
+   "fmt": "int"
+  },
+  {
+   "value": 161490,
+   "label": "passages in the knowledge base",
+   "fmt": "int"
+  },
+  {
+   "value": 692,
+   "label": "districts covered",
+   "fmt": "int"
+  },
+  {
+   "value": 3159,
+   "label": "multilingual agri-terms in the ontology",
+   "fmt": "int"
+  },
+  {
+   "value": 0.9818,
+   "label": "token-level language-ID accuracy",
+   "fmt": "pct"
+  },
+  {
+   "value": 0.8198,
+   "label": "intent accuracy (MuRIL + TF-IDF ensemble (w=0.2, tuned on dev) - deployed)",
+   "fmt": "pct"
+  },
+  {
+   "value": 0.9974,
+   "label": "leaf-disease accuracy on 11,599 test images",
+   "fmt": "pct"
+  },
+  {
+   "value": 42,
+   "label": "crop-disease classes",
+   "fmt": "int"
+  }
+ ]
+}

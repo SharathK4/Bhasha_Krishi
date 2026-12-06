@@ -1,0 +1,125 @@
+{
+ "test_size": 13110,
+ "dev_size": 7092,
+ "labels": [
+  "animal_husbandry",
+  "cultural_practice",
+  "govt_scheme",
+  "greeting",
+  "market_price",
+  "mechanization",
+  "news",
+  "nutrient_fertilizer",
+  "out_of_scope",
+  "pest_disease",
+  "soil_testing",
+  "varieties_seeds",
+  "weather",
+  "weed_management"
+ ],
+ "best_w_muril_on_dev": 0.2,
+ "dev_grid": [
+  {
+   "w_muril": 0.0,
+   "accuracy": 0.8199,
+   "macro_f1": 0.7855,
+   "weighted_f1": 0.8182
+  },
+  {
+   "w_muril": 0.1,
+   "accuracy": 0.8228,
+   "macro_f1": 0.7863,
+   "weighted_f1": 0.8205
+  },
+  {
+   "w_muril": 0.2,
+   "accuracy": 0.8237,
+   "macro_f1": 0.7864,
+   "weighted_f1": 0.8211
+  },
+  {
+   "w_muril": 0.3,
+   "accuracy": 0.8219,
+   "macro_f1": 0.7807,
+   "weighted_f1": 0.8183
+  },
+  {
+   "w_muril": 0.4,
+   "accuracy": 0.8229,
+   "macro_f1": 0.7594,
+   "weighted_f1": 0.8186
+  },
+  {
+   "w_muril": 0.5,
+   "accuracy": 0.8213,
+   "macro_f1": 0.7278,
+   "weighted_f1": 0.8163
+  },
+  {
+   "w_muril": 0.6,
+   "accuracy": 0.8201,
+   "macro_f1": 0.7229,
+   "weighted_f1": 0.8141
+  },
+  {
+   "w_muril": 0.7,
+   "accuracy": 0.8168,
+   "macro_f1": 0.7131,
+   "weighted_f1": 0.8097
+  },
+  {
+   "w_muril": 0.8,
+   "accuracy": 0.814,
+   "macro_f1": 0.7091,
+   "weighted_f1": 0.8066
+  },
+  {
+   "w_muril": 0.9,
+   "accuracy": 0.8108,
+   "macro_f1": 0.7058,
+   "weighted_f1": 0.8032
+  },
+  {
+   "w_muril": 1.0,
+   "accuracy": 0.8103,
+   "macro_f1": 0.7042,
+   "weighted_f1": 0.8027
+  }
+ ],
+ "muril_ms_per_query": 6.6,
+ "test": {
+  "TF-IDF LR (cleaned)": {
+   "accuracy": 0.8184,
+   "macro_f1": 0.7417,
+   "weighted_f1": 0.8168
+  },
+  "MuRIL joint": {
+   "accuracy": 0.8069,
+   "macro_f1": 0.7028,
+   "weighted_f1": 0.7982
+  },
+  "Ensemble (dev-tuned)": {
+   "accuracy": 0.8198,
+   "macro_f1": 0.7399,
+   "weighted_f1": 0.8176
+  }
+ },
+ "devanagari_subset": {
+  "n": 4,
+  "TF-IDF LR (cleaned)": {
+   "accuracy": 0.5,
+   "macro_f1": 0.375,
+   "weighted_f1": 0.5
+  },
+  "MuRIL joint": {
+   "accuracy": 0.5,
+   "macro_f1": 0.3333,
+   "weighted_f1": 0.5833
+  },
+  "Ensemble (dev-tuned)": {
+   "accuracy": 0.5,
+   "macro_f1": 0.375,
+   "weighted_f1": 0.5
+  }
+ }
+}

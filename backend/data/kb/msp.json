@@ -1,0 +1,115 @@
+{
+  "unit": "Rs per quintal",
+  "note": "Minimum Support Prices fixed by the Government of India on the recommendation of CACP. Values marked derived=true are computed as (current MSP - stated increase) or (current - previous) and are not separately published on the cited page.",
+  "seasons": [
+    {
+      "season": "Kharif 2026-27",
+      "decision_date": "2026-05-13",
+      "body": "Cabinet Committee on Economic Affairs (CCEA)",
+      "sources": [
+        "https://ddnews.gov.in/en/cabinet-approves-higher-msp-for-14-kharif-crops-for-2026-27-marketing-season/",
+        "https://newsonair.gov.in/cabinet-approves-msp-for-kharif-crops-for-2026-27-season/"
+      ],
+      "remarks": "Margin over cost: moong ~61%, bajra and maize ~56%, tur ~54%, other crops ~50% (DD News). Highest increases: sunflower seed +622, cotton +557, nigerseed +515, sesamum +500.",
+      "crops": [
+        {"crop": "Paddy (Common)", "key": "paddy", "msp": 2441, "prev": 2369, "increase": 72},
+        {"crop": "Paddy (Grade A)", "key": "paddy_grade_a", "msp": 2461, "prev": 2389, "increase": 72},
+        {"crop": "Jowar (Hybrid)", "key": "jowar", "msp": 4023, "prev": 3699, "increase": 324, "derived": true},
+        {"crop": "Bajra", "key": "bajra", "msp": 2900, "prev": 2775, "increase": 125, "derived": true, "margin_pct": 56},
+        {"crop": "Ragi", "key": "ragi", "msp": 5205, "prev": 4886, "increase": 319, "derived": true},
+        {"crop": "Maize", "key": "maize", "msp": 2410, "prev": 2400, "increase": 10, "derived": true, "margin_pct": 56},
+        {"crop": "Tur / Arhar", "key": "tur", "msp": 8450, "prev": 8000, "increase": 450, "derived": true, "margin_pct": 54},
+        {"crop": "Moong", "key": "moong", "msp": 8780, "prev": 8768, "increase": 12, "derived": true, "margin_pct": 61},
+        {"crop": "Urad", "key": "urad", "msp": 8200, "prev": 7800, "increase": 400, "derived": true},
+        {"crop": "Groundnut", "key": "groundnut", "msp": 7517, "prev": 7263, "increase": 254, "derived": true},
+        {"crop": "Sunflower Seed", "key": "sunflower", "msp": 8343, "prev": 7721, "increase": 622},
+        {"crop": "Soybean (Yellow)", "key": "soybean", "msp": 5708, "prev": 5328, "increase": 380, "derived": true},
+        {"crop": "Sesamum", "key": "sesamum", "msp": 10346, "prev": 9846, "increase": 500},
+        {"crop": "Nigerseed", "key": "nigerseed", "msp": 10052, "prev": 9537, "increase": 515},
+        {"crop": "Cotton (Medium Staple)", "key": "cotton", "msp": 8267, "prev": 7710, "increase": 557},
+        {"crop": "Cotton (Long Staple)", "key": "cotton_long", "msp": 8667, "prev": 8110, "increase": 557}
+      ]
+    },
+    {
+      "season": "Rabi 2027-28",
+      "decision_date": "2026-09-30",
+      "body": "Cabinet Committee on Economic Affairs (CCEA)",
+      "sources": [
+        "https://ddnews.gov.in/en/cabinet-approves-msp-hike-for-all-rabi-crops-for-2027-28-marketing-season/",
+        "https://newsonair.gov.in/cabinet-hikes-msp-for-all-rabi-crops-safflower-gets-%E2%82%B9675-increase/"
+      ],
+      "remarks": "MSP is at least 1.5 times the all-India weighted average cost of production (Union Budget 2018-19). Largest increase: safflower +675.",
+      "crops": [
+        {"crop": "Wheat", "key": "wheat", "msp": 2610, "prev": 2585, "increase": 25, "cost": 1264, "margin_pct": 106},
+        {"crop": "Barley", "key": "barley", "msp": 2286, "prev": 2150, "increase": 136, "cost": 1447, "margin_pct": 58},
+        {"crop": "Gram", "key": "gram", "msp": 5958, "prev": 5875, "increase": 83, "cost": 3751, "margin_pct": 59},
+        {"crop": "Masur (Lentil)", "key": "masur", "msp": 7390, "prev": 7000, "increase": 390, "cost": 3854, "margin_pct": 92},
+        {"crop": "Rapeseed & Mustard", "key": "mustard", "msp": 6613, "prev": 6200, "increase": 413, "cost": 3367, "margin_pct": 96},
+        {"crop": "Safflower", "key": "safflower", "msp": 7215, "prev": 6540, "increase": 675, "cost": 4810, "margin_pct": 50}
+      ]
+    },
+    {
+      "season": "Kharif 2025-26",
+      "decision_date": "2025-05-28",
+      "body": "Cabinet Committee on Economic Affairs (CCEA)",
+      "sources": ["https://www.newsonair.gov.in/ccea-hikes-msp-for-14-kharif-crops-for-marketing-season-2025-26"],
+      "remarks": "Previous season, kept for year-on-year comparison.",
+      "crops": [
+        {"crop": "Paddy (Common)", "key": "paddy", "msp": 2369},
+        {"crop": "Paddy (Grade A)", "key": "paddy_grade_a", "msp": 2389},
+        {"crop": "Jowar (Hybrid)", "key": "jowar", "msp": 3699},
+        {"crop": "Jowar (Maldandi)", "key": "jowar_maldandi", "msp": 3749},
+        {"crop": "Bajra", "key": "bajra", "msp": 2775},
+        {"crop": "Ragi", "key": "ragi", "msp": 4886},
+        {"crop": "Maize", "key": "maize", "msp": 2400},
+        {"crop": "Tur / Arhar", "key": "tur", "msp": 8000},
+        {"crop": "Moong", "key": "moong", "msp": 8768},
+        {"crop": "Urad", "key": "urad", "msp": 7800},
+        {"crop": "Groundnut", "key": "groundnut", "msp": 7263},
+        {"crop": "Sunflower Seed", "key": "sunflower", "msp": 7721},
+        {"crop": "Soybean (Yellow)", "key": "soybean", "msp": 5328},
+        {"crop": "Sesamum", "key": "sesamum", "msp": 9846},
+        {"crop": "Nigerseed", "key": "nigerseed", "msp": 9537},
+        {"crop": "Cotton (Medium Staple)", "key": "cotton", "msp": 7710},
+        {"crop": "Cotton (Long Staple)", "key": "cotton_long", "msp": 8110}
+      ]
+    },
+    {
+      "season": "Rabi 2026-27",
+      "decision_date": "2025-10-01",
+      "body": "Cabinet Committee on Economic Affairs (CCEA)",
+      "sources": ["https://ddnews.gov.in/en/cabinet-approves-hike-in-msp-for-rabi-crops-for-marketing-season-2026-27/"],
+      "remarks": "Previous season (values equal 2027-28 MSP minus the increase stated for 2027-28).",
+      "crops": [
+        {"crop": "Wheat", "key": "wheat", "msp": 2585},
+        {"crop": "Barley", "key": "barley", "msp": 2150},
+        {"crop": "Gram", "key": "gram", "msp": 5875},
+        {"crop": "Masur (Lentil)", "key": "masur", "msp": 7000},
+        {"crop": "Rapeseed & Mustard", "key": "mustard", "msp": 6200},
+        {"crop": "Safflower", "key": "safflower", "msp": 6540}
+      ]
+    }
+  ],
+  "crop_aliases": {
+    "paddy": ["paddy", "dhan", "rice", "chawal", "jhona", "धान", "चावल"],
+    "jowar": ["jowar", "sorghum", "jwar", "ज्वार"],
+    "bajra": ["bajra", "pearl millet", "bajri", "बाजरा"],
+    "ragi": ["ragi", "finger millet", "mandua", "nachni", "रागी"],
+    "maize": ["maize", "makka", "corn", "makki", "मक्का"],
+    "tur": ["tur", "arhar", "toor", "pigeon pea", "red gram", "अरहर", "तुअर"],
+    "moong": ["moong", "mung", "green gram", "मूंग"],
+    "urad": ["urad", "black gram", "urd", "उड़द"],
+    "groundnut": ["groundnut", "peanut", "moongphali", "mungfali", "मूंगफली"],
+    "sunflower": ["sunflower", "surajmukhi", "सूरजमुखी"],
+    "soybean": ["soybean", "soyabean", "soya", "सोयाबीन"],
+    "sesamum": ["sesamum", "sesame", "til", "तिल"],
+    "nigerseed": ["nigerseed", "niger", "ramtil", "रामतिल"],
+    "cotton": ["cotton", "kapas", "narma", "कपास"],
+    "wheat": ["wheat", "gehu", "gehun", "kanak", "गेहूं", "गेहूँ"],
+    "barley": ["barley", "jau", "जौ"],
+    "gram": ["gram", "chana", "chickpea", "bengal gram", "चना"],
+    "masur": ["masur", "masoor", "lentil", "मसूर"],
+    "mustard": ["mustard", "sarson", "rapeseed", "rai", "toria", "सरसों"],
+    "safflower": ["safflower", "kusum", "kardi", "कुसुम"]
+  }
+}

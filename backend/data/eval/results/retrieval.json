@@ -1,0 +1,718 @@
+{
+ "n_queries": 2000,
+ "n_docs": 161490,
+ "depth": 100,
+ "rerank_top": 30,
+ "protocol": "answer-only KCC passages at evaluation time (no question-text leakage)",
+ "methods": {
+  "TF-IDF cosine": {
+   "strict": {
+    "success@1": 0.1195,
+    "success@5": 0.203,
+    "success@10": 0.237,
+    "success@50": 0.324,
+    "success@100": 0.3535,
+    "mrr@10": 0.1544,
+    "ndcg@10": 0.1741
+   },
+   "lenient": {
+    "success@1": 0.195,
+    "success@5": 0.307,
+    "success@10": 0.347,
+    "success@50": 0.438,
+    "success@100": 0.473,
+    "mrr@10": 0.2425,
+    "ndcg@10": 0.2088
+   }
+  },
+  "BM25": {
+   "strict": {
+    "success@1": 0.1465,
+    "success@5": 0.2265,
+    "success@10": 0.2575,
+    "success@50": 0.338,
+    "success@100": 0.368,
+    "mrr@10": 0.1794,
+    "ndcg@10": 0.198
+   },
+   "lenient": {
+    "success@1": 0.2225,
+    "success@5": 0.34,
+    "success@10": 0.379,
+    "success@50": 0.452,
+    "success@100": 0.485,
+    "mrr@10": 0.2725,
+    "ndcg@10": 0.237
+   }
+  },
+  "Dense (mE5-small)": {
+   "strict": {
+    "success@1": 0.1045,
+    "success@5": 0.186,
+    "success@10": 0.2245,
+    "success@50": 0.3,
+    "success@100": 0.327,
+    "mrr@10": 0.1397,
+    "ndcg@10": 0.1598
+   },
+   "lenient": {
+    "success@1": 0.163,
+    "success@5": 0.2805,
+    "success@10": 0.331,
+    "success@50": 0.4145,
+    "success@100": 0.4445,
+    "mrr@10": 0.2153,
+    "ndcg@10": 0.1873
+   }
+  },
+  "Hybrid (RRF)": {
+   "strict": {
+    "success@1": 0.141,
+    "success@5": 0.2225,
+    "success@10": 0.2715,
+    "success@50": 0.3455,
+    "success@100": 0.3745,
+    "mrr@10": 0.1777,
+    "ndcg@10": 0.1998
+   },
+   "lenient": {
+    "success@1": 0.232,
+    "success@5": 0.3355,
+    "success@10": 0.382,
+    "success@50": 0.4585,
+    "success@100": 0.4955,
+    "mrr@10": 0.2768,
+    "ndcg@10": 0.2363
+   }
+  },
+  "Hybrid + cross-encoder": {
+   "strict": {
+    "success@1": 0.104,
+    "success@5": 0.1965,
+    "success@10": 0.251,
+    "success@50": 0.3455,
+    "success@100": 0.3745,
+    "mrr@10": 0.1451,
+    "ndcg@10": 0.17
+   },
+   "lenient": {
+    "success@1": 0.169,
+    "success@5": 0.3055,
+    "success@10": 0.37,
+    "success@50": 0.4585,
+    "success@100": 0.4955,
+    "mrr@10": 0.2272,
+    "ndcg@10": 0.2029
+   }
+  },
+  "Full system (+ entity/intent boosts)": {
+   "strict": {
+    "success@1": 0.086,
+    "success@5": 0.1895,
+    "success@10": 0.256,
+    "success@50": 0.3455,
+    "success@100": 0.3745,
+    "mrr@10": 0.133,
+    "ndcg@10": 0.1619
+   },
+   "lenient": {
+    "success@1": 0.1475,
+    "success@5": 0.3,
+    "success@10": 0.369,
+    "success@50": 0.4585,
+    "success@100": 0.4955,
+    "mrr@10": 0.2127,
+    "ndcg@10": 0.1928
+   }
+  },
+  "Full system (tuned fusion)": {
+   "strict": {
+    "success@1": 0.1345,
+    "success@5": 0.234,
+    "success@10": 0.271,
+    "success@50": 0.3455,
+    "success@100": 0.3745,
+    "mrr@10": 0.1759,
+    "ndcg@10": 0.1986
+   },
+   "lenient": {
+    "success@1": 0.224,
+    "success@5": 0.3385,
+    "success@10": 0.386,
+    "success@50": 0.4585,
+    "success@100": 0.4955,
+    "mrr@10": 0.2734,
+    "ndcg@10": 0.2356
+   }
+  }
+ },
+ "per_intent_success@10": {
+  "weed_management": {
+   "BM25": 0.2125,
+   "Dense (mE5-small)": 0.15,
+   "Full system (+ entity/intent boosts)": 0.225,
+   "n": 80
+  },
+  "govt_scheme": {
+   "BM25": 0.2531,
+   "Dense (mE5-small)": 0.1955,
+   "Full system (+ entity/intent boosts)": 0.2331,
+   "n": 399
+  },
+  "pest_disease": {
+   "BM25": 0.2571,
+   "Dense (mE5-small)": 0.22,
+   "Full system (+ entity/intent boosts)": 0.2472,
+   "n": 809
+  },
+  "cultural_practice": {
+   "BM25": 0.2797,
+   "Dense (mE5-small)": 0.2754,
+   "Full system (+ entity/intent boosts)": 0.3178,
+   "n": 236
+  },
+  "nutrient_fertilizer": {
+   "BM25": 0.2132,
+   "Dense (mE5-small)": 0.2006,
+   "Full system (+ entity/intent boosts)": 0.2038,
+   "n": 319
+  },
+  "varieties_seeds": {
+   "BM25": 0.3503,
+   "Dense (mE5-small)": 0.3312,
+   "Full system (+ entity/intent boosts)": 0.3885,
+   "n": 157
+  }
+ },
+ "batch_ms_per_query": {
+  "TF-IDF cosine": 17.72,
+  "BM25": 0.83,
+  "Dense (mE5-small)": 0.57,
+  "+ cross-encoder": 6.17
+ },
+ "online_latency_ms": {
+  "bm25_ms": {
+   "p50": 2.1,
+   "p95": 2.7
+  },
+  "dense_ms": {
+   "p50": 26.6,
+   "p95": 29.5
+  },
+  "rerank_ms": {
+   "p50": 22.2,
+   "p95": 48.5
+  },
+  "total_ms": {
+   "p50": 52.1,
+   "p95": 78.4
+  }
+ },
+ "minutes": 6.5,
+ "fusion": {
+  "weights": {
+   "a_rrf": 0.6,
+   "c_boost": 0.5,
+   "b_cross_encoder": 0.4
+  },
+  "dev_queries": 1000,
+  "dev_best": {
+   "a": 0.6,
+   "c": 0.5,
+   "success@1": 0.152,
+   "success@5": 0.243,
+   "success@10": 0.276,
+   "success@50": 0.344,
+   "success@100": 0.358,
+   "mrr@10": 0.1897,
+   "ndcg@10": 0.2104
+  },
+  "grid": [
+   {
+    "a": 0.0,
+    "c": 0.0,
+    "success@1": 0.121,
+    "success@5": 0.22,
+    "success@10": 0.265,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1609,
+    "ndcg@10": 0.1855
+   },
+   {
+    "a": 0.0,
+    "c": 0.25,
+    "success@1": 0.098,
+    "success@5": 0.211,
+    "success@10": 0.265,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1463,
+    "ndcg@10": 0.1745
+   },
+   {
+    "a": 0.0,
+    "c": 0.5,
+    "success@1": 0.091,
+    "success@5": 0.215,
+    "success@10": 0.263,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1406,
+    "ndcg@10": 0.1697
+   },
+   {
+    "a": 0.0,
+    "c": 1.0,
+    "success@1": 0.087,
+    "success@5": 0.218,
+    "success@10": 0.26,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1383,
+    "ndcg@10": 0.1674
+   },
+   {
+    "a": 0.1,
+    "c": 0.0,
+    "success@1": 0.144,
+    "success@5": 0.233,
+    "success@10": 0.269,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1796,
+    "ndcg@10": 0.2008
+   },
+   {
+    "a": 0.1,
+    "c": 0.25,
+    "success@1": 0.137,
+    "success@5": 0.236,
+    "success@10": 0.27,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1775,
+    "ndcg@10": 0.1995
+   },
+   {
+    "a": 0.1,
+    "c": 0.5,
+    "success@1": 0.135,
+    "success@5": 0.233,
+    "success@10": 0.27,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1758,
+    "ndcg@10": 0.1982
+   },
+   {
+    "a": 0.1,
+    "c": 1.0,
+    "success@1": 0.127,
+    "success@5": 0.233,
+    "success@10": 0.27,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1711,
+    "ndcg@10": 0.1948
+   },
+   {
+    "a": 0.2,
+    "c": 0.0,
+    "success@1": 0.145,
+    "success@5": 0.234,
+    "success@10": 0.266,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.181,
+    "ndcg@10": 0.2013
+   },
+   {
+    "a": 0.2,
+    "c": 0.25,
+    "success@1": 0.143,
+    "success@5": 0.237,
+    "success@10": 0.27,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1808,
+    "ndcg@10": 0.202
+   },
+   {
+    "a": 0.2,
+    "c": 0.5,
+    "success@1": 0.142,
+    "success@5": 0.235,
+    "success@10": 0.27,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1806,
+    "ndcg@10": 0.2019
+   },
+   {
+    "a": 0.2,
+    "c": 1.0,
+    "success@1": 0.137,
+    "success@5": 0.235,
+    "success@10": 0.272,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1786,
+    "ndcg@10": 0.2009
+   },
+   {
+    "a": 0.3,
+    "c": 0.0,
+    "success@1": 0.146,
+    "success@5": 0.234,
+    "success@10": 0.268,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1823,
+    "ndcg@10": 0.2027
+   },
+   {
+    "a": 0.3,
+    "c": 0.25,
+    "success@1": 0.148,
+    "success@5": 0.237,
+    "success@10": 0.269,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1843,
+    "ndcg@10": 0.2045
+   },
+   {
+    "a": 0.3,
+    "c": 0.5,
+    "success@1": 0.144,
+    "success@5": 0.238,
+    "success@10": 0.272,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1824,
+    "ndcg@10": 0.2037
+   },
+   {
+    "a": 0.3,
+    "c": 1.0,
+    "success@1": 0.139,
+    "success@5": 0.241,
+    "success@10": 0.271,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1804,
+    "ndcg@10": 0.2021
+   },
+   {
+    "a": 0.4,
+    "c": 0.0,
+    "success@1": 0.149,
+    "success@5": 0.234,
+    "success@10": 0.267,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1844,
+    "ndcg@10": 0.2041
+   },
+   {
+    "a": 0.4,
+    "c": 0.25,
+    "success@1": 0.152,
+    "success@5": 0.24,
+    "success@10": 0.27,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1866,
+    "ndcg@10": 0.2065
+   },
+   {
+    "a": 0.4,
+    "c": 0.5,
+    "success@1": 0.148,
+    "success@5": 0.242,
+    "success@10": 0.269,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1848,
+    "ndcg@10": 0.2049
+   },
+   {
+    "a": 0.4,
+    "c": 1.0,
+    "success@1": 0.146,
+    "success@5": 0.24,
+    "success@10": 0.271,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1842,
+    "ndcg@10": 0.205
+   },
+   {
+    "a": 0.5,
+    "c": 0.0,
+    "success@1": 0.147,
+    "success@5": 0.238,
+    "success@10": 0.271,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1855,
+    "ndcg@10": 0.206
+   },
+   {
+    "a": 0.5,
+    "c": 0.25,
+    "success@1": 0.15,
+    "success@5": 0.243,
+    "success@10": 0.275,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1877,
+    "ndcg@10": 0.2085
+   },
+   {
+    "a": 0.5,
+    "c": 0.5,
+    "success@1": 0.149,
+    "success@5": 0.242,
+    "success@10": 0.275,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1872,
+    "ndcg@10": 0.2081
+   },
+   {
+    "a": 0.5,
+    "c": 1.0,
+    "success@1": 0.144,
+    "success@5": 0.242,
+    "success@10": 0.274,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1849,
+    "ndcg@10": 0.2063
+   },
+   {
+    "a": 0.6,
+    "c": 0.0,
+    "success@1": 0.148,
+    "success@5": 0.241,
+    "success@10": 0.273,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.187,
+    "ndcg@10": 0.2076
+   },
+   {
+    "a": 0.6,
+    "c": 0.25,
+    "success@1": 0.148,
+    "success@5": 0.246,
+    "success@10": 0.276,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1878,
+    "ndcg@10": 0.209
+   },
+   {
+    "a": 0.6,
+    "c": 0.5,
+    "success@1": 0.152,
+    "success@5": 0.243,
+    "success@10": 0.276,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1897,
+    "ndcg@10": 0.2104
+   },
+   {
+    "a": 0.6,
+    "c": 1.0,
+    "success@1": 0.15,
+    "success@5": 0.243,
+    "success@10": 0.277,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1887,
+    "ndcg@10": 0.2098
+   },
+   {
+    "a": 0.7,
+    "c": 0.0,
+    "success@1": 0.146,
+    "success@5": 0.246,
+    "success@10": 0.273,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1864,
+    "ndcg@10": 0.2073
+   },
+   {
+    "a": 0.7,
+    "c": 0.25,
+    "success@1": 0.145,
+    "success@5": 0.248,
+    "success@10": 0.275,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1864,
+    "ndcg@10": 0.2078
+   },
+   {
+    "a": 0.7,
+    "c": 0.5,
+    "success@1": 0.148,
+    "success@5": 0.244,
+    "success@10": 0.276,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1874,
+    "ndcg@10": 0.2087
+   },
+   {
+    "a": 0.7,
+    "c": 1.0,
+    "success@1": 0.146,
+    "success@5": 0.245,
+    "success@10": 0.277,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1866,
+    "ndcg@10": 0.2083
+   },
+   {
+    "a": 0.8,
+    "c": 0.0,
+    "success@1": 0.148,
+    "success@5": 0.24,
+    "success@10": 0.272,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1877,
+    "ndcg@10": 0.208
+   },
+   {
+    "a": 0.8,
+    "c": 0.25,
+    "success@1": 0.146,
+    "success@5": 0.245,
+    "success@10": 0.275,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1866,
+    "ndcg@10": 0.2079
+   },
+   {
+    "a": 0.8,
+    "c": 0.5,
+    "success@1": 0.148,
+    "success@5": 0.244,
+    "success@10": 0.275,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1878,
+    "ndcg@10": 0.2088
+   },
+   {
+    "a": 0.8,
+    "c": 1.0,
+    "success@1": 0.143,
+    "success@5": 0.244,
+    "success@10": 0.277,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1861,
+    "ndcg@10": 0.208
+   },
+   {
+    "a": 0.9,
+    "c": 0.0,
+    "success@1": 0.149,
+    "success@5": 0.239,
+    "success@10": 0.272,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1884,
+    "ndcg@10": 0.2085
+   },
+   {
+    "a": 0.9,
+    "c": 0.25,
+    "success@1": 0.147,
+    "success@5": 0.24,
+    "success@10": 0.273,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1877,
+    "ndcg@10": 0.2083
+   },
+   {
+    "a": 0.9,
+    "c": 0.5,
+    "success@1": 0.145,
+    "success@5": 0.243,
+    "success@10": 0.274,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1862,
+    "ndcg@10": 0.2074
+   },
+   {
+    "a": 0.9,
+    "c": 1.0,
+    "success@1": 0.143,
+    "success@5": 0.243,
+    "success@10": 0.276,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1853,
+    "ndcg@10": 0.2071
+   },
+   {
+    "a": 1.0,
+    "c": 0.0,
+    "success@1": 0.149,
+    "success@5": 0.233,
+    "success@10": 0.272,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1868,
+    "ndcg@10": 0.2071
+   },
+   {
+    "a": 1.0,
+    "c": 0.25,
+    "success@1": 0.145,
+    "success@5": 0.238,
+    "success@10": 0.275,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1867,
+    "ndcg@10": 0.2079
+   },
+   {
+    "a": 1.0,
+    "c": 0.5,
+    "success@1": 0.144,
+    "success@5": 0.236,
+    "success@10": 0.275,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1855,
+    "ndcg@10": 0.207
+   },
+   {
+    "a": 1.0,
+    "c": 1.0,
+    "success@1": 0.143,
+    "success@5": 0.243,
+    "success@10": 0.275,
+    "success@50": 0.344,
+    "success@100": 0.358,
+    "mrr@10": 0.1852,
+    "ndcg@10": 0.2068
+   }
+  ],
+  "intent_model": "none"
+ }
+}

@@ -1,0 +1,110 @@
+[
+ {
+  "file": "01_tomato.jpg",
+  "url": "/samples/01_tomato.jpg",
+  "true_class": "Tomato___Late_blight",
+  "crop": "Tomato",
+  "disease": "Late blight",
+  "healthy": false,
+  "origin": "PlantVillage (test split)"
+ },
+ {
+  "file": "02_potato.jpg",
+  "url": "/samples/02_potato.jpg",
+  "true_class": "Potato___Early_blight",
+  "crop": "Potato",
+  "disease": "Early blight",
+  "healthy": false,
+  "origin": "PlantVillage (test split)"
+ },
+ {
+  "file": "03_apple.jpg",
+  "url": "/samples/03_apple.jpg",
+  "true_class": "Apple___Apple_scab",
+  "crop": "Apple",
+  "disease": "Apple scab",
+  "healthy": false,
+  "origin": "PlantVillage (test split)"
+ },
+ {
+  "file": "04_corn.jpg",
+  "url": "/samples/04_corn.jpg",
+  "true_class": "Corn_(maize)___Common_rust_",
+  "crop": "Maize",
+  "disease": "Common rust",
+  "healthy": false,
+  "origin": "PlantVillage (test split)"
+ },
+ {
+  "file": "05_grape.jpg",
+  "url": "/samples/05_grape.jpg",
+  "true_class": "Grape___Black_rot",
+  "crop": "Grape",
+  "disease": "Black rot",
+  "healthy": false,
+  "origin": "PlantVillage (test split)"
+ },
+ {
+  "file": "06_rice.jpg",
+  "url": "/samples/06_rice.jpg",
+  "true_class": "Rice___Leaf_blast",
+  "crop": "Rice (paddy)",
+  "disease": "Leaf blast",
+  "healthy": false,
+  "origin": "Indian rice leaf dataset (held-out split)"
+ },
+ {
+  "file": "07_rice.jpg",
+  "url": "/samples/07_rice.jpg",
+  "true_class": "Rice___Brown_spot",
+  "crop": "Rice (paddy)",
+  "disease": "Brown spot",
+  "healthy": false,
+  "origin": "Indian rice leaf dataset (held-out split)"
+ },
+ {
+  "file": "08_pepper.jpg",
+  "url": "/samples/08_pepper.jpg",
+  "true_class": "Pepper,_bell___Bacterial_spot",
+  "crop": "Capsicum",
+  "disease": "Bacterial spot",
+  "healthy": false,
+  "origin": "PlantVillage (test split)"
+ },
+ {
+  "file": "09_tomato.jpg",
+  "url": "/samples/09_tomato.jpg",
+  "true_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+  "crop": "Tomato",
+  "disease": "Yellow leaf curl virus",
+  "healthy": false,
+  "origin": "PlantVillage (test split)"
+ },
+ {
+  "file": "10_tomato.jpg",
+  "url": "/samples/10_tomato.jpg",
+  "true_class": "Tomato___healthy",
+  "crop": "Tomato",
+  "disease": "Healthy",
+  "healthy": true,
+  "origin": "PlantVillage (test split)"
+ },
+ {
+  "file": "11_strawberry.jpg",
+  "url": "/samples/11_strawberry.jpg",
+  "true_class": "Strawberry___Leaf_scorch",
+  "crop": "Strawberry",
+  "disease": "Leaf scorch",
+  "healthy": false,
+  "origin": "PlantVillage (test split)"
+ },
+ {
+  "file": "12_rice.jpg",
+  "url": "/samples/12_rice.jpg",
+  "true_class": "Rice___Bacterial_leaf_blight",
+  "crop": "Rice (paddy)",
+  "disease": "Bacterial leaf blight",
+  "healthy": false,
+  "origin": "Indian rice leaf dataset (held-out split)"
+ }
+]

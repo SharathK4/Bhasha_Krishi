@@ -1,0 +1,27 @@
+# dependencies and builds
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# heavy artefacts live outside the repo (BK_ARTIFACTS)
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+*.parquet
+*.tar
+*.tar.gz
+*.zip
+
+# local tooling
+.claude/
+.vscode/
+.idea/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

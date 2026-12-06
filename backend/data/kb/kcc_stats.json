@@ -1,0 +1,68 @@
+{
+ "raw_records": 1109500,
+ "junk_queries_removed": 33704,
+ "labelled_records": 957404,
+ "unique_labelled_queries": 287182,
+ "intent_unique_distribution": {
+  "pest_disease": 103837,
+  "weather": 47890,
+  "nutrient_fertilizer": 33193,
+  "cultural_practice": 32504,
+  "govt_scheme": 27040,
+  "varieties_seeds": 17214,
+  "market_price": 11737,
+  "weed_management": 6250,
+  "animal_husbandry": 3159,
+  "mechanization": 2985,
+  "soil_testing": 1373
+ },
+ "intent_split_sizes": {
+  "train": 161338,
+  "dev": 6072,
+  "test": 11548
+ },
+ "ner_sentences": 178958,
+ "ner_sentences_with_entities": 124501,
+ "ner_entity_counts": {
+  "DISEASE": 6713,
+  "CROP": 96105,
+  "SYMPTOM": 4053,
+  "PEST": 10691,
+  "LOCATION": 21788,
+  "FERTILIZER": 4303,
+  "SCHEME": 9435,
+  "SEASON": 1039,
+  "DOSAGE": 419,
+  "VARIETY": 328,
+  "CHEMICAL": 1136
+ },
+ "kb_passages": 160000,
+ "kb_scripts": {
+  "Deva": 81130,
+  "Latn": 78870
+ },
+ "kb_years": {
+  "2012": 759,
+  "2013": 517,
+  "2014": 1587,
+  "2015": 2248,
+  "2016": 1845,
+  "2017": 4200,
+  "2018": 9521,
+  "2019": 33091,
+  "2020": 14779,
+  "2021": 21761,
+  "2022": 34952,
+  "2023": 32523,
+  "2024": 1812,
+  "2025": 405
+ },
+ "states_covered": 37,
+ "districts_covered": 692,
+ "crops_covered": 629,
+ "year_range": [
+  2009,
+  2025
+ ],
+ "minutes": 2.6283228596051535
+}
